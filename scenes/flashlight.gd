@@ -6,6 +6,8 @@ var flash_on = false
 var can_tag = true
 var tag_cooldown = 1.0
 var cooldown_timer = 0.0
+var cooldown_time = 5.0
+var cooldown = 0.0
 
 func _ready() -> void:
 	flash_on = false
@@ -47,7 +49,7 @@ func _input(event: InputEvent) -> void:
 	if not Roles.is_seeker(player):
 		return
 	
-	if event.is_action_pressed("flashlight_on"):
+	if event.is_action_pressed("flashlight_on") and cooldown == 0:
 		flash_on = !flash_on
 		rpc("sync_flashlight", flash_on)
 
@@ -62,13 +64,18 @@ func _process(delta: float) -> void:
 	if player == null:
 		return
 	
-	# Handle cooldown timer
-	if cooldown_timer > 0:
-		cooldown_timer -= delta
-		if cooldown_timer <= 0:
+
+	if cooldown > 0:
+		cooldown -= delta
+		if cooldown <= 0:
+			cooldown  = 0
 			can_tag = true
-			cooldown_timer = 0
-	
+			print("Cooldown finished! ", cooldown, " can tag ", can_tag)
+	if Input.is_action_just_pressed("flashlight_on") and cooldown == 0 and flash_on:
+		cooldown = cooldown_time
+		print("flashlight toggled, cooldown started: ", cooldown)
+		
+
 	# Only process for the local player
 	if not player.is_multiplayer_authority():
 		return
@@ -79,6 +86,7 @@ func _process(delta: float) -> void:
 		
 	if not flash_on:
 		return
+	
 	
 	if raycast.is_colliding():
 		var hit = raycast.get_collider()
