@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://dsxr8rifld07e"]
+
+[ext_resource type="Script" uid="uid://diosrjhcnhjmi" path="res://scenes/flashlight.gd" id="1_lkaa1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gm4ho"]
+
+[node name="Flashlight" type="Node3D"]
+script = ExtResource("1_lkaa1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.11903142, 0, 0, 0, -4.371139e-08, 0.09675657, 0, -1, -4.229364e-09, 0, 0, 0)
+mesh = SubResource("BoxMesh_gm4ho")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.40057206)
+spot_range = 10.0
+spot_angle = 30.0
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -5)
+collision_mask = 2
